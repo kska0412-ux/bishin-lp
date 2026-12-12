@@ -236,4 +236,100 @@ document.addEventListener('click',function(e){
   tick(); setInterval(tick,1000);
 })();
 </script>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+(function () {
+var LIFF_ID = "2013147305-1vLqpeEq";
+var LOG_ENDPOINT = "https://script.google.com/macros/s/AKfycbxYurlNypP4_TnuxghUCul78kSUduKww0xKxeM6p9O4gDlsta4KP-L0esjomW2JyOnH/exec";
+var LOG_TOKEN = "bishin-5t8w3k6m";
+var profile = null;
+var ready = false;
+var queue = [];
+var src = new URLSearchParams(location.search).get("src") || "";
+function send(event, detail) {
+var payload = JSON.stringify({
+token: LOG_TOKEN,
+event: event,
+detail: detail || "",
+src: src,
+userId: profile ? profile.userId : "",
+displayName: profile ? profile.displayName : "",
+page: location.href,
+ua: navigator.userAgent
+});
+if (navigator.sendBeacon) {
+navigator.sendBeacon(LOG_ENDPOINT, new Blob([payload], { type: "text/plain" }));
+} else {
+fetch(LOG_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true,
+headers: { "Content-Type": "text/plain" }, body: payload }).catch(function () {});
+}
+}
+function log(event, detail) {
+if (ready) send(event, detail); else queue.push([event, detail]);
+}
+log("visit", "");
+document.querySelectorAll("video").forEach(function (v, i) {
+var played = false;
+v.addEventListener("play", function () {
+if (!played) { played = true; log("video_play", "video" + (i + 1)); }
+});
+});
+var ytFrames = document.querySelectorAll('iframe[src*="youtube.com/embed"], iframe[src*="youtube-nocookie.com/embed"]');
+if (ytFrames.length) {
+ytFrames.forEach(function (f, i) {
+if (!f.id) f.id = "yt-player-" + (i + 1);
+if (f.src.indexOf("enablejsapi=1") === -1) {
+f.src += (f.src.indexOf("?") === -1 ? "?" : "&") + "enablejsapi=1";
+}
+});
+var tag = document.createElement("script");
+tag.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+var prev = window.onYouTubeIframeAPIReady;
+window.onYouTubeIframeAPIReady = function () {
+if (prev) prev();
+ytFrames.forEach(function (f, i) {
+var played = false;
+new YT.Player(f.id, { events: { onStateChange: function (e) {
+if (e.data === YT.PlayerState.PLAYING && !played) {
+played = true; log("video_play", "youtube" + (i + 1));
+}
+} } });
+});
+};
+}
+var vimeoFrames = document.querySelectorAll('iframe[src*="player.vimeo.com/video"]');
+if (vimeoFrames.length) {
+var vTag = document.createElement("script");
+vTag.src = "https://player.vimeo.com/api/player.js";
+vTag.onload = function () {
+vimeoFrames.forEach(function (f, i) {
+var played = false;
+new Vimeo.Player(f).on("play", function () {
+if (!played) { played = true; log("video_play", "vimeo" + (i + 1)); }
+});
+});
+};
+document.head.appendChild(vTag);
+}
+document.addEventListener("click", function (e) {
+var el = e.target.closest("a, button");
+if (!el) return;
+var text = (el.innerText || el.textContent || "").trim().slice(0, 50);
+log("cta_click", text + " -> " + (el.href || ""));
+}, true);
+liff.init({ liffId: LIFF_ID }).then(function () {
+if (liff.isLoggedIn()) return liff.getProfile();
+return null;
+}).then(function (p) {
+profile = p;
+}).catch(function () {
+profile = null;
+}).finally(function () {
+ready = true;
+queue.forEach(function (q) { send(q[0], q[1]); });
+queue = [];
+});
+})();
+</script>
 </body></html>
