@@ -300,3 +300,46 @@ h1::before{content:"";position:absolute;inset:1cqw -2cqw -2cqw;background:radial
 .teaching-group img{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;object-position:50% 58%;border-radius:2px;outline:1px solid #cdb07a;outline-offset:3px}
 .teaching-group+.teaching-gallery{padding-top:12px}
 /* 直接指導の集合写真（ここまで） */
+
+/* 無料体験会の開催日 */
+.invite .trial-dates,.trial-dates,.faq .trial-dates {
+  display:grid;
+  justify-content:center;
+  justify-items:start;
+  gap:.22em;
+  margin:.35em 0;
+  font-size:6.4cqw;
+  line-height:1.5;
+  font-weight:500;
+  color:#79592e;
+  letter-spacing:0;
+  white-space:nowrap;
+}
+.trial-dates time {display:inline-block}
+.invite .trial-full,.trial-full,.faq .trial-full {display:flex;align-items:center;gap:.32em;color:#685e54}
+.trial-full time {position:relative}
+.trial-full time::after {
+  content:"";
+  position:absolute;
+  left:-1%;
+  width:100%;
+  height:max(1.5px,.085em);
+  top:50%;
+  background:#a13e30;
+  transform:rotate(-5deg);
+}
+.trial-full strong {
+  background:#9c3c2f;
+  color:white;
+  padding:.15em .48em;
+  font-size:.69em;
+  font-weight:500;
+  line-height:1.4;
+  letter-spacing:.06em;
+}
+.schedule {padding:2.65cqw 1.4cqw}
+.schedule .trial-dates {font-size:4.08cqw;margin:.23em 0;gap:.12em}
+.schedule .trial-full strong {font-size:.76em}
+.invite-summary .invite-schedule {font-size:18px;margin-top:12px;color:#7d623c}
+.invite-schedule .trial-dates {font-size:5.6cqw}
+.faq .trial-dates {justify-content:start;font-size:4.65cqw}

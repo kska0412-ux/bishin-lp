@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- const key='bishin_trial_20261125_deadline_v1';
+ const key='bishin_trial_20270107_08_deadline_v1';
  const duration=24*60*60*1000;
  const now=Date.now();
  let deadline;
