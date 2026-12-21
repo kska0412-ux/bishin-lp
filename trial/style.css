@@ -43,11 +43,11 @@ h1::before{content:"";position:absolute;inset:1cqw -2cqw -2cqw;background:radial
 .teaching-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:26px 22px 0}.teaching-gallery img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%}.teaching-gallery img:first-child{border-radius:54px 14px 14px 14px}.teaching-gallery img:last-child{border-radius:14px 14px 54px 14px}
 .reservation{padding:34px 22px 42px;background:var(--paper)}
 .cta{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:18px;min-height:72px;padding:14px 17px;border:1px solid #bc995e;border-radius:999px;background:linear-gradient(115deg,#c4a367,#ecd8a8 40%,#e2c68c 70%,#c6a265);box-shadow:inset 0 1px 0 #fff5dbb5,0 7px 22px #9b763b20;color:#594524;text-decoration:none;font-size:clamp(17px,4.7cqw,20px);font-weight:400;line-height:1.6;letter-spacing:.08em;transition:transform .25s,box-shadow .25s}
-.cta::after{content:'';position:absolute;z-index:-1;top:-60%;left:-70%;width:32%;height:230%;background:linear-gradient(90deg,transparent,#ffffffa8,transparent);transform:skewX(-23deg);animation:cta-shine 4.4s ease-in-out infinite;pointer-events:none}.cta>span:first-child{white-space:nowrap}.cta-arrow{display:grid;place-items:center;width:38px;height:38px;flex-shrink:0;border-radius:50%;background:#fff5dcba;color:#70542b;font-size:20px}.cta:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff5dbb5,0 10px 27px #9b763b2b}.cta:focus-visible{outline:2px solid #c4a57b;outline-offset:5px}.cta-note{margin:22px 0 0;color:#7d7268;text-align:center;font-size:clamp(12px,3.35cqw,14px);line-height:1.8;letter-spacing:.01em}.cta-note span{display:inline-block;white-space:nowrap}
+.cta>span:first-child{white-space:nowrap}.cta-arrow{display:grid;place-items:center;width:38px;height:38px;flex-shrink:0;border-radius:50%;background:#fff5dcba;color:#70542b;font-size:20px}.cta:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff5dbb5,0 10px 27px #9b763b2b}.cta:focus-visible{outline:2px solid #c4a57b;outline-offset:5px}.cta-note{margin:22px 0 0;color:#7d7268;text-align:center;font-size:clamp(12px,3.35cqw,14px);line-height:1.8;letter-spacing:.01em}.cta-note span{display:inline-block;white-space:nowrap}
 .info-section{padding:37px 26px 39px}.event-content{margin-inline:12px;border-radius:32px;background:#f2ebe3}.section-title{margin:0;text-align:center;font-size:23px;font-weight:400;line-height:1.7;letter-spacing:.09em}.section-title::after{content:'';display:block;width:42px;height:1px;margin:16px auto 26px;background:#c4a57b}.lesson-list{margin:0;padding:0;list-style:none}.lesson-list li{display:flex;align-items:flex-start;gap:12px;padding-block:19px;border-bottom:1px solid #c4a57b45}.lesson-list li:first-child{padding-top:0}.lesson-list li:last-child{border-bottom:0;padding-bottom:0}.lesson-number{color:#98723d;font-size:24px;line-height:1.65}.lesson-list p{font-size:17px;line-height:1.9;letter-spacing:.015em}.lesson-list p span{display:inline-block;white-space:nowrap}
 .event-date{display:flex;align-items:baseline;justify-content:center;gap:8px;text-align:center;white-space:nowrap}.event-date>span{font-size:43px;color:#7d623c;line-height:1.3}.event-date small{font-size:16px}.event-time{margin:14px 0 26px;text-align:center;font-size:24px}.event-facts{margin:0;border-block:1px solid #c4a57b55}.event-facts>div{display:grid;grid-template-columns:90px 1fr;align-items:center;padding:14px 12px;gap:10px}.event-facts>div+div{border-top:1px solid #c4a57b35}.event-facts dt{font-size:15px;color:#8a8078}.event-facts dd{margin:0;font-size:18px;white-space:nowrap}.event-facts>div:first-child dd{color:#92703d;font-size:23px}
-.countdown-section{margin-inline:12px;padding:30px 15px 36px;border-radius:32px;background:#f2ebe3}.countdown{display:flex;align-items:baseline;justify-content:center;gap:12px;color:#795d35;font-variant-numeric:tabular-nums}.countdown-part{display:flex;align-items:baseline;gap:5px}.countdown-value{font-size:42px;font-weight:500;line-height:1.3;min-width:1.4em;text-align:center}.countdown-unit{font-size:15px}.countdown-note{margin-top:18px;text-align:center;font-size:14px;line-height:1.9;color:#7d7268}.countdown-note span{display:inline-block;white-space:nowrap}.countdown-start-note{font-size:11px;color:#8a8078;text-align:center;margin-top:12px;line-height:1.8}.countdown-expired{font-size:15px;text-align:center;color:#795d35;margin-top:18px}.cta[aria-disabled=true]{filter:grayscale(.5);cursor:default}.cta[aria-disabled=true]::after{animation:none}[hidden]{display:none!important}
-@keyframes cta-shine{0%,55%{left:-70%}85%,100%{left:140%}}@media(prefers-reduced-motion:reduce){.cta::after{animation:none}.cta{transition:none}}@media(max-width:350px){.reservation{padding-inline:18px}.cta{gap:10px;padding-inline:12px;letter-spacing:.025em}.info-section{padding-inline:22px}.lesson-list p{font-size:16px}.event-facts>div{grid-template-columns:65px 1fr;padding-inline:6px}.event-facts dd{font-size:16px}.countdown{gap:6px}.countdown-value{font-size:35px}.countdown-unit{font-size:13px}.countdown-part{gap:3px}}
+.countdown-section{margin-inline:12px;padding:30px 15px 36px;border-radius:32px;background:#f2ebe3}.countdown{display:flex;align-items:baseline;justify-content:center;gap:12px;color:#795d35;font-variant-numeric:tabular-nums}.countdown-part{display:flex;align-items:baseline;gap:5px}.countdown-value{font-size:42px;font-weight:500;line-height:1.3;min-width:1.4em;text-align:center}.countdown-unit{font-size:15px}.countdown-note{margin-top:18px;text-align:center;font-size:14px;line-height:1.9;color:#7d7268}.countdown-note span{display:inline-block;white-space:nowrap}.countdown-start-note{font-size:11px;color:#8a8078;text-align:center;margin-top:12px;line-height:1.8}.countdown-expired{font-size:15px;text-align:center;color:#795d35;margin-top:18px}.cta[aria-disabled=true]{filter:grayscale(.5);cursor:default}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.cta{transition:none}}@media(max-width:350px){.reservation{padding-inline:18px}.cta{gap:10px;padding-inline:12px;letter-spacing:.025em}.info-section{padding-inline:22px}.lesson-list p{font-size:16px}.event-facts>div{grid-template-columns:65px 1fr;padding-inline:6px}.event-facts dd{font-size:16px}.countdown{gap:6px}.countdown-value{font-size:35px}.countdown-unit{font-size:13px}.countdown-part{gap:3px}}
 
 /* 2026-11-06 実績バッジ：高級感版（金属リング＋アイボリー盤面＋金箔調の数字） */
 .achievements{gap:2.6cqw}
@@ -343,3 +343,65 @@ h1::before{content:"";position:absolute;inset:1cqw -2cqw -2cqw;background:radial
 .invite-summary .invite-schedule {font-size:18px;margin-top:12px;color:#7d623c}
 .invite-schedule .trial-dates {font-size:5.6cqw}
 .faq .trial-dates {justify-content:start;font-size:4.65cqw}
+
+/* ファーストビュー直下と追従ボタン */
+.first-apply {margin:2cqw 22px 1.5cqw}
+.first-apply .cta:hover {transform:none}
+.apply-dock {
+  container-type:inline-size;
+  position:fixed;
+  z-index:100;
+  inset:auto 0 0;
+  max-width:430px;
+  margin-inline:auto;
+  background:linear-gradient(to bottom,#faf7f1ee,#faf7f1 85%);
+  border-top:1px solid #cdb07a66;
+  box-shadow:0 -6px 22px #63472712;
+}
+.apply-dock .cta {
+  margin:10px 22px calc(10px + env(safe-area-inset-bottom,0px));
+  min-height:58px;
+  padding-block:10px;
+}
+@media screen {
+  html {scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  body:has(.apply-dock:not([hidden])) .fv {
+    padding-bottom:calc(80px + env(safe-area-inset-bottom,0px));
+  }
+}
+@media print {.apply-dock {display:none}}
+
+/* 金のボタンを横切る光と、右上に一瞬だけ出る光の粒 */
+@media (prefers-reduced-motion:no-preference) {
+  .cta[href]::after {
+    content:"";
+    position:absolute;
+    inset:-55% auto -55% 0;
+    z-index:-1;
+    width:38%;
+    pointer-events:none;
+    background:linear-gradient(90deg,transparent 0%,#fff8dc38 32%,#fffdf4aa 48%,#fffdf44d 55%,transparent 66%,#fff9e966 72%,transparent 85%);
+    animation:cta-shine 4.8s cubic-bezier(.42,0,.35,1) infinite;
+  }
+  .cta[href]::before {
+    content:"";
+    position:absolute;
+    right:8%;
+    top:3px;
+    width:17px;
+    height:17px;
+    pointer-events:none;
+    background:#fffef6;
+    clip-path:polygon(50% 0,56% 32%,65% 43%,100% 50%,65% 57%,56% 68%,50% 100%,44% 68%,35% 57%,0 50%,35% 43%,44% 32%);
+    animation:cta-glint 4.8s ease-in-out infinite;
+  }
+}
+@keyframes cta-shine {
+  0%,7% {transform:translateX(-135%) skewX(-23deg)}
+  42%,100% {transform:translateX(310%) skewX(-23deg)}
+}
+@keyframes cta-glint {
+  0%,24%,39%,100% {opacity:0;transform:scale(.2) rotate(-20deg)}
+  30% {opacity:1;transform:scale(1) rotate(0deg)}
+  35% {opacity:.45;transform:scale(.55) rotate(18deg)}
+}
